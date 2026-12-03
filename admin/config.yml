@@ -133,6 +133,16 @@ collections:
           - { label: Contact email, name: email, widget: string }
           - { label: Address, name: address, widget: list, field: { label: Line, name: line, widget: string } }
           - { label: Header button label, name: nav_cta_label, widget: string }
+          - label: Main menu
+            label_singular: menu link
+            name: menu
+            widget: list
+            collapsed: true
+            summary: "{{fields.label}}  →  {{fields.url}}"
+            hint: "The links across the top of every page. Drag to reorder, “Add menu link” to add one (for example a page from Extra pages), or delete one to take it out of the menu."
+            fields:
+              - { label: Label, name: label, widget: string }
+              - { label: Link, name: url, widget: string, hint: "A page on this site, e.g. /education/ — or a full address starting with https://" }
           - { label: Copyright line, name: copyright, widget: string }
           - label: Footer links
             name: footer_links
@@ -435,46 +445,6 @@ collections:
               - { label: Heading (italic part), name: accent, widget: string }
               - { label: Paragraphs, name: paragraphs, widget: list, field: { label: Paragraph, name: paragraph, widget: markdown, buttons: [bold, italic, link], editor_components: [], modes: [rich_text], minimal: true } }
 
-      - name: internship-programme
-        label: Internship Programme
-        file: content/pages/internship-programme.json
-        fields:
-          - { label: Search description, name: meta_description, widget: text }
-          - *hero
-          - label: Key figures
-            name: facts
-            widget: list
-            fields:
-              - { label: Figure, name: value, widget: string }
-              - { label: Label, name: label, widget: string }
-          - label: How the programme works
-            name: about
-            widget: object
-            fields:
-              - { label: Heading, name: title, widget: string }
-              - { label: Heading (italic part), name: accent, widget: string }
-              - *items
-          - label: Partner organizations
-            name: partners
-            widget: object
-            fields:
-              - { label: Heading, name: title, widget: string }
-              - { label: Heading (italic part), name: accent, widget: string }
-              - label: Groups
-                name: groups
-                widget: list
-                fields:
-                  - { label: Title, name: title, widget: string }
-                  - { label: Organizations, name: items, widget: list, field: { label: Organization, name: item, widget: string } }
-          - label: Contact banner
-            name: band
-            widget: object
-            fields:
-              - { label: Heading, name: title, widget: string }
-              - { label: Heading (italic part), name: accent, widget: string }
-              - { label: Paragraph, name: text, widget: markdown, buttons: [bold, italic, link], editor_components: [], modes: [rich_text], minimal: true }
-              - *buttons
-
       - name: partners-page
         label: Partners page
         file: content/pages/partners.json
@@ -748,3 +718,134 @@ collections:
           - { label: Search description, name: meta_description, widget: text }
           - *hero
           - { label: Body, name: body, widget: markdown }
+
+  - name: extra-pages
+    editor:
+      preview: false
+    label: Extra pages
+    label_singular: page
+    description: "Pages you create yourself. Build each one from sections — text, key figures, cards, photos, banners — and drag them into any order. To show a page in the menu at the top, add it under Pages → Site settings → Main menu."
+    folder: content/extra-pages
+    extension: json
+    format: json
+    create: true
+    slug: "{{slug}}"
+    identifier_field: title
+    summary: "{{title}}{{draft | ternary('  ·  DRAFT', '')}}  ·  /{{path}}/"
+    preview_path: "{{path}}/"
+    fields:
+      - { label: Page name, name: title, widget: string, hint: "Shown in the browser tab and in search results." }
+      - label: Web address
+        name: path
+        widget: string
+        hint: "The part after genevasolutionspace.ch/ — e.g. summer-school, or education/internship-programme to place it under Education. Lowercase letters, numbers and dashes. It can't be the address of another page."
+        pattern: ['^[a-z0-9]+(-[a-z0-9]+)*(/[a-z0-9]+(-[a-z0-9]+)*)*$', "Use lowercase letters, numbers and dashes, with / between levels — e.g. education/internship-programme"]
+      - { label: "Draft (hidden from the site)", name: draft, widget: boolean, default: false, required: false, hint: "While this is on, the page is saved but NOT published. Switch it off and press Publish to make it live." }
+      - { label: Search description, name: meta_description, widget: text, hint: "One or two sentences shown by Google and when the link is shared." }
+      - label: Page header
+        name: hero
+        widget: object
+        fields:
+          - { label: Small heading, name: eyebrow, widget: string, required: false }
+          - { label: Heading, name: title, widget: string }
+          - { label: Heading (italic part), name: accent, widget: string, required: false }
+          - { label: Intro paragraph, name: lede, widget: markdown, buttons: [bold, italic, link], editor_components: [], modes: [rich_text], minimal: true, required: false }
+          - { label: Buttons, name: buttons, widget: list, required: false, fields: [{ label: Label, name: label, widget: string }, { label: Link, name: url, widget: string }] }
+      - label: Sections
+        label_singular: section
+        name: sections
+        widget: list
+        required: false
+        collapsed: true
+        hint: "Everything below the header, top to bottom. “Add section” to add one, drag the bars to reorder, the bin icon to delete."
+        types:
+          - label: Text
+            name: text
+            widget: object
+            summary: "Text — {{fields.title}}"
+            fields:
+              - { label: Small heading, name: eyebrow, widget: string, required: false }
+              - { label: Heading, name: title, widget: string, required: false }
+              - { label: Heading (italic part), name: accent, widget: string, required: false }
+              - { label: Text, name: body, widget: markdown, buttons: [heading-three, bold, italic, link, bulleted-list, numbered-list, quote], editor_components: [image], hint: "Paragraphs, lists and links." }
+              - &block_buttons { label: Buttons, name: buttons, widget: list, required: false, fields: [{ label: Label, name: label, widget: string }, { label: Link, name: url, widget: string }] }
+          - label: Key figures
+            name: figures
+            widget: object
+            summary: "Key figures"
+            fields:
+              - label: Figures
+                name: items
+                widget: list
+                hint: "Two to four work best."
+                fields:
+                  - { label: Figure, name: value, widget: string, hint: "e.g. 400+ or 3–12" }
+                  - { label: Label, name: label, widget: string }
+          - label: Info grid (titles with short texts)
+            name: grid
+            widget: object
+            summary: "Info grid — {{fields.title}}"
+            fields:
+              - { label: Heading, name: title, widget: string, required: false }
+              - { label: Heading (italic part), name: accent, widget: string, required: false }
+              - { label: Intro, name: intro, widget: markdown, buttons: [bold, italic, link], editor_components: [], modes: [rich_text], minimal: true, required: false }
+              - { label: Columns, name: columns, widget: select, options: ["2", "3"], default: "2" }
+              - label: Items
+                name: items
+                widget: list
+                fields:
+                  - { label: Title, name: term, widget: string }
+                  - { label: Text, name: text, widget: markdown, buttons: [bold, italic, link], editor_components: [], modes: [rich_text], minimal: true }
+              - *block_buttons
+          - label: Cards (with optional bullet lists)
+            name: cards
+            widget: object
+            summary: "Cards — {{fields.title}}"
+            fields:
+              - { label: Heading, name: title, widget: string, required: false }
+              - { label: Heading (italic part), name: accent, widget: string, required: false }
+              - { label: Intro, name: intro, widget: markdown, buttons: [bold, italic, link], editor_components: [], modes: [rich_text], minimal: true, required: false }
+              - { label: Columns, name: columns, widget: select, options: ["2", "3"], default: "2" }
+              - label: Cards
+                name: items
+                widget: list
+                fields:
+                  - { label: Title, name: title, widget: string }
+                  - { label: Text, name: text, widget: markdown, buttons: [bold, italic, link], editor_components: [], modes: [rich_text], minimal: true, required: false }
+                  - { label: Bullet points, name: points, widget: list, required: false, field: { label: Point, name: point, widget: string } }
+                  - { label: Link, name: url, widget: string, required: false }
+                  - { label: Link label, name: link_label, widget: string, required: false, hint: "Defaults to “Find out more”." }
+              - *block_buttons
+          - label: Photo row
+            name: photos
+            widget: object
+            summary: "Photo row"
+            fields:
+              - label: Photos
+                name: photos
+                widget: list
+                hint: "Two photos side by side."
+                fields:
+                  - { label: Photo, name: image, widget: image }
+                  - { label: Description, name: alt, widget: string }
+          - label: Photo and text
+            name: split
+            widget: object
+            summary: "Photo and text — {{fields.title}}"
+            fields:
+              - { label: Photo, name: image, widget: image }
+              - { label: Photo description, name: alt, widget: string }
+              - { label: Photo on the right, name: photo_right, widget: boolean, default: false, required: false }
+              - { label: Heading, name: title, widget: string }
+              - { label: Heading (italic part), name: accent, widget: string, required: false }
+              - { label: Text, name: body, widget: markdown, buttons: [bold, italic, link, bulleted-list], editor_components: [] }
+              - *block_buttons
+          - label: Dark banner
+            name: banner
+            widget: object
+            summary: "Banner — {{fields.title}}"
+            fields:
+              - { label: Heading, name: title, widget: string }
+              - { label: Heading (italic part), name: accent, widget: string, required: false }
+              - { label: Paragraph, name: text, widget: markdown, buttons: [bold, italic, link], editor_components: [], modes: [rich_text], minimal: true, required: false }
+              - *block_buttons

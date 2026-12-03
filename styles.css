@@ -972,10 +972,16 @@ h3.sub { font-size: 14px; letter-spacing: 0.14em; text-transform: uppercase; fon
 }
 .space-stats { padding-top: clamp(40px, 5vw, 64px); }
 .space-stats .stats { padding-bottom: 0; }
-.stats.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-@media (max-width: 560px) {
-  .stats.three { grid-template-columns: 1fr; }
+.stats.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.stats.three, .two-cards.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 860px) {
+  .two-cards.three { grid-template-columns: 1fr; }
 }
+@media (max-width: 560px) {
+  .stats.two, .stats.three { grid-template-columns: 1fr; }
+}
+.card-more { margin-top: auto; color: var(--accent); font-weight: 500; font-size: 15px; text-decoration: none; }
+.card-more:hover { text-decoration: underline; text-underline-offset: 3px; }
 .org-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 15px; line-height: 1.55; }
 .org-list li { position: relative; padding-left: 18px; }
 .org-list li::before { content: ""; position: absolute; left: 0; top: 0.6em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }

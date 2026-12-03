@@ -21,7 +21,7 @@ import unicodedata
 from datetime import date, datetime
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-ASSET_VERSION = "20261203a"  # bump when styles.css or script.js change, so browsers fetch the new file
+ASSET_VERSION = "20261203b"  # bump when styles.css or script.js change, so browsers fetch the new file
 
 
 # ----------------------------------------------------------------------------
@@ -214,21 +214,11 @@ SITE = load("content/site.json")
 
 MARK = '<img class="mark" src="/assets/logos/gss-gear.png" alt="" width="34" height="34">'
 
-NAV_ITEMS = [
-    ("who-we-are", "Who We Are", "/who-we-are/"),
-    ("the-space", "The Space", "/the-space/"),
-    ("what-we-host", "What We Host", "/what-we-host/"),
-    ("education", "Education", "/education/"),
-    ("blog", "Blog", "/blog/"),
-    ("contact", "Contact Us", "/contact/"),
-]
-
-
 def header(active=""):
     rows = []
-    for key, label, href in NAV_ITEMS:
-        current = ' aria-current="page"' if key == active else ""
-        rows.append(f'    <a href="{href}"{current}>{label}</a>')
+    for item in SITE["menu"]:
+        current = ' aria-current="page"' if item["url"].strip("/") == active else ""
+        rows.append(f'    <a href="{attr(item["url"])}"{current}>{text(item["label"])}</a>')
     links = "\n".join(rows)
     cta = text(SITE["nav_cta_label"])
     return f'''<header class="nav-wrap" id="top">
@@ -812,44 +802,147 @@ def page_education():
     return shell("Education", d["meta_description"], body, active="education")
 
 
-def page_internship():
-    d = load("content/pages/internship-programme.json")
-    ab, pa = d["about"], d["partners"]
-    facts = "\n".join(f'    <div class="stat"><span class="stat-n">{text(f["value"])}</span><span class="stat-l">{inline(f["label"])}</span></div>' for f in d["facts"])
-    groups = "\n".join(f'''      <article class="card static">
-        <h3>{text(g["title"])}</h3>
-        <ul class="org-list">
-{chr(10).join(f"          <li>{inline(x)}</li>" for x in g["items"])}
-        </ul>
-      </article>''' for g in pa["groups"])
-    body = page_hero(d["hero"]) + f'''
-  <section class="container space-stats">
-  <div class="stats three">
+# ----------------------------------------------------------------------------
+# Extra pages: made in the editor from sections that can be added, removed and reordered
+# ----------------------------------------------------------------------------
+
+EXTRA_MARK = "<!-- extra page, built from content/extra-pages -->\n"
+RESERVED = {"admin", "api", "assets", "blog", "content", "events", "netlify", "node_modules", "supabase", "templates", "welcome"}
+
+
+def buttons_html(btns, first="btn-solid", rest="btn-ghost"):
+    out = []
+    for i, b in enumerate(btns or []):
+        ext = ' target="_blank" rel="noopener"' if b["url"].startswith("http") else ""
+        out.append(f'<a class="btn {first if i == 0 else rest}" href="{attr(b["url"])}"{ext}>{text(b["label"])}</a>')
+    return "".join(out)
+
+
+def block_head(b):
+    """Optional small heading, two-part heading and intro above a section."""
+    if not b.get("title"):
+        return ""
+    eyebrow = f'\n      <p class="eyebrow">{text(b["eyebrow"])}</p>' if b.get("eyebrow") else ""
+    intro = f'\n      <p class="lede">{inline(b["intro"])}</p>' if b.get("intro") else ""
+    return f'''    <div class="pillars-head">{eyebrow}
+      {heading("h2", b["title"], b.get("accent"))}{intro}
+    </div>
+'''
+
+
+def block_actions(b):
+    btns = buttons_html(b.get("buttons"))
+    return f'\n    <div class="actions">{btns}</div>' if btns else ""
+
+
+def block_text(b):
+    return f'''  <section class="section container">
+{block_head(b)}    <div class="prose">
+{post_md(b.get("body", ""))}
+    </div>{block_actions(b)}
+  </section>'''
+
+
+def block_figures(b):
+    items = b.get("items") or []
+    cols = {2: " two", 3: " three"}.get(len(items), "")
+    facts = "\n".join(f'    <div class="stat"><span class="stat-n">{text(f["value"])}</span><span class="stat-l">{inline(f["label"])}</span></div>' for f in items)
+    return f'''  <section class="container space-stats">
+  <div class="stats{cols}">
 {facts}
   </div>
-  </section>
+  </section>'''
 
-  <section class="section container">
-    <div class="pillars-head">
-      {heading("h2", ab["title"], ab["accent"])}
-    </div>
-    <dl class="def-grid">
-{def_grid(ab["items"])}
-    </dl>
-  </section>
 
-  <section class="section container">
-    <div class="pillars-head">
-      {heading("h2", pa["title"], pa["accent"])}
-    </div>
-    <div class="two-cards">
-{groups}
-    </div>
-  </section>
+def block_grid(b):
+    three = " three" if str(b.get("columns")) == "3" else ""
+    return f'''  <section class="section container">
+{block_head(b)}    <dl class="def-grid{three}">
+{def_grid(b.get("items") or [])}
+    </dl>{block_actions(b)}
+  </section>'''
 
-{band(d["band"])}
-'''
-    return shell("SDG Internship Programme", d["meta_description"], body, active="education")
+
+def block_cards(b):
+    out = []
+    for c in b.get("items") or []:
+        parts = [f"        <h3>{text(c['title'])}</h3>"]
+        if c.get("text"):
+            parts.append(f"        <p>{inline(c['text'])}</p>")
+        if c.get("points"):
+            lis = "\n".join(f"          <li>{inline(x)}</li>" for x in c["points"])
+            parts.append(f'        <ul class="org-list">\n{lis}\n        </ul>')
+        if c.get("url"):
+            ext = ' target="_blank" rel="noopener"' if c["url"].startswith("http") else ""
+            parts.append(f'        <a class="card-more" href="{attr(c["url"])}"{ext}>{text(c.get("link_label") or "Find out more")} →</a>')
+        out.append('      <article class="card static">\n' + "\n".join(parts) + "\n      </article>")
+    three = " three" if str(b.get("columns")) == "3" else ""
+    cards = "\n".join(out)
+    return f'''  <section class="section container">
+{block_head(b)}    <div class="two-cards{three}">
+{cards}
+    </div>{block_actions(b)}
+  </section>'''
+
+
+def block_photos(b):
+    return photo_row(b.get("photos") or [])
+
+
+def block_split(b):
+    flip = " reverse" if b.get("photo_right") else ""
+    btns = buttons_html(b.get("buttons"))
+    return f'''  <section class="section container split{flip}">
+    <figure class="photo"><img src="{attr(b["image"])}" alt="{attr(b.get("alt"))}" loading="lazy"></figure>
+    <div class="split-copy">
+      {heading("h2", b["title"], b.get("accent"))}
+{post_md(b.get("body", ""))}{f"{chr(10)}      <div class='actions'>{btns}</div>" if btns else ""}
+    </div>
+  </section>'''
+
+
+def block_banner(b):
+    btns = buttons_html(b.get("buttons"), "btn-paper", "btn-ghost-light")
+    return f'''  <section class="band container">
+    <div class="band-inner">
+      {heading("h2", b["title"], b.get("accent"))}{f'{chr(10)}      <p>{inline(b["text"])}</p>' if b.get("text") else ""}{f'{chr(10)}      <div class="actions">{btns}</div>' if btns else ""}
+    </div>
+  </section>'''
+
+
+BLOCKS = {"text": block_text, "figures": block_figures, "grid": block_grid, "cards": block_cards,
+          "photos": block_photos, "split": block_split, "banner": block_banner}
+
+
+def page_extra(d, path):
+    h = d["hero"]
+    sections = "\n\n".join(BLOCKS[b["type"]](b) for b in d.get("sections") or [] if b.get("type") in BLOCKS)
+    body = page_hero(h, buttons_html(h.get("buttons"))) + "\n" + sections + "\n"
+    page = shell(d.get("title") or h["title"], d.get("meta_description", ""), body, active=path.split("/")[0])
+    return page.replace("<!doctype html>\n", "<!doctype html>\n" + EXTRA_MARK, 1)
+
+
+def build_extra_pages():
+    """Write each extra page at its address, and remove pages that were deleted, drafted or moved."""
+    taken, made = set(PUBLIC_PAGES), set()
+    for slug, d in load_dir("content/extra-pages"):
+        if d.get("draft"):
+            continue
+        path = "/".join(slugify(p) for p in str(d.get("path") or slug).split("/") if p.strip())
+        if not path or path.split("/")[0] in RESERVED or f"/{path}/" in taken:
+            print(f"skipped content/extra-pages/{slug}.json: /{path}/ is already used by another page")
+            continue
+        taken.add(f"/{path}/"); made.add(path)
+        write(f"{path}/index.html", page_extra(d, path))
+    for dirpath, dirs, files in os.walk(ROOT):
+        dirs[:] = [x for x in dirs if not x.startswith(".") and x not in RESERVED]
+        rel = os.path.relpath(dirpath, ROOT).replace(os.sep, "/")
+        if rel != "." and rel not in made and "index.html" in files and read(f"{rel}/index.html").startswith("<!doctype html>\n" + EXTRA_MARK):
+            os.remove(os.path.join(dirpath, "index.html")); print("removed", rel)
+            try:
+                os.removedirs(dirpath)  # also drops parent folders left empty
+            except OSError:
+                pass
 
 
 def page_partners():
@@ -1672,7 +1765,6 @@ if __name__ == "__main__":
     write("the-space/index.html", page_the_space())
     write("join-us/index.html", page_join_us())
     write("education/index.html", page_education())
-    write("education/internship-programme/index.html", page_internship())
     write("contact/index.html", page_contact())
     write("reservations/index.html", page_reservations())
     write("find-us/index.html", page_find_us())
@@ -1686,6 +1778,7 @@ if __name__ == "__main__":
         write(f"events/{e['slug']}/index.html", page_event(e))
     build_blog()
     clean_generated()
+    build_extra_pages()
     write("404.html", shell("Page not found", "This page doesn't exist.", page_hero({"eyebrow": "404", "title": "This page", "accent": "doesn't exist.", "lede": "It may have moved, or the link may be out of date."}, '<a class="btn btn-solid" href="/">Go to the homepage</a><a class="btn btn-ghost" href="/reservations/">Book the space</a>')))
     write("robots.txt", f"User-agent: *\nDisallow: /admin/\nDisallow: /welcome/\nDisallow: /api/\n\nSitemap: {SITE_URL}/sitemap.xml\n")
     urls = "".join(f"  <url><loc>{SITE_URL}{p}</loc></url>\n" for p in sorted(set(PUBLIC_PAGES)))

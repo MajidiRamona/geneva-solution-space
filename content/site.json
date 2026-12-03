@@ -9,6 +9,32 @@
     "1202 Geneva, Switzerland"
   ],
   "nav_cta_label": "Book the space",
+  "menu": [
+    {
+      "label": "Who We Are",
+      "url": "/who-we-are/"
+    },
+    {
+      "label": "The Space",
+      "url": "/the-space/"
+    },
+    {
+      "label": "What We Host",
+      "url": "/what-we-host/"
+    },
+    {
+      "label": "Education",
+      "url": "/education/"
+    },
+    {
+      "label": "Blog",
+      "url": "/blog/"
+    },
+    {
+      "label": "Contact Us",
+      "url": "/contact/"
+    }
+  ],
   "copyright": "© 2026 Geneva Solution Space",
   "footer_links": [
     {

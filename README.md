@@ -8,7 +8,7 @@ text, photos, events, partners and blog posts without touching code.
 ## Editing the site (no developer needed)
 
 Open **`/admin/`** on the live site (for example `https://genevasolutionspace.org/admin/`)
-and log in. The panel has four sections:
+and log in. The panel has five sections:
 
 - **Blog posts** — write, edit and delete posts with a rich-text editor, cover image and date.
   Tick *Draft* to save a post without publishing it.
@@ -17,7 +17,9 @@ and log in. The panel has four sections:
 - **Partners** — the organizations on the ecosystem wheel and the Partners page, with logo,
   description and website.
 - **Pages** — the text of every page, section by section, plus the site settings (address,
-  email, footer links).
+  email, main menu, footer links).
+- **Extra pages** — new pages built from sections (text, key figures, cards, photos,
+  banners) that can be added, removed and dragged into any order, at any address.
 
 Formatting inside a text field: `**bold**`, `*italic*`, `[link text](/who-we-are/)`. Headings
 have a plain part and an italic part because the design sets the second half in the serif
@@ -34,6 +36,7 @@ content/pages/<page>.json  the text of each page
 content/partners/*.json    one file per partner
 content/events/*.json      one file per event
 content/posts/*.json       one file per blog post (body in Markdown)
+content/extra-pages/*.json pages made in the editor from sections; each sets its own address
 templates/                 the two hero SVGs (gears, wheel spokes)
 build.py                   turns content/ into index.html and <slug>/index.html
 styles.css, script.js      design and behaviour

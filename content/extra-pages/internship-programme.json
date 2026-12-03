@@ -1,0 +1,99 @@
+{
+  "title": "SDG Internship Programme",
+  "path": "education/internship-programme",
+  "draft": false,
+  "meta_description": "The SDG Internship Programme: bespoke, team-friendly internships in International Geneva for University of Geneva students, from UN agencies to NGOs.",
+  "hero": {
+    "eyebrow": "SDG Internship Programme",
+    "title": "Rethinking student internships",
+    "accent": "for International Geneva.",
+    "lede": "The SDG Internship Programme (SDGIP) sources bespoke intracurricular internships firmly rooted in two-way exchanges: partners can tailor internships to their needs while offering valuable learning experiences to students, who in turn contribute their fresh outlooks and innovative approaches to high-impact activities and projects."
+  },
+  "sections": [
+    {
+      "type": "figures",
+      "items": [
+        {
+          "value": "400+",
+          "label": "Students registered"
+        },
+        {
+          "value": "5",
+          "label": "UNIGE schools & centres"
+        },
+        {
+          "value": "3–12",
+          "label": "Month internship duration"
+        }
+      ]
+    },
+    {
+      "type": "grid",
+      "title": "How the programme",
+      "accent": "works",
+      "columns": "2",
+      "items": [
+        {
+          "term": "Curated with each host",
+          "text": "Ideally, opportunities are carefully curated by the programme manager with the potential host entities, ensuring high quality experiences for the student and the best possible match for the host."
+        },
+        {
+          "term": "From pilot to institutional programme",
+          "text": "The SDGIP started as an internship programme developed from 2018 for the Master in Innovation, Human Development and Sustainability (MIHDS), partnering with Geneva international organizations and NGOs. In 2024, the UNIGE Rectorate approved a special mandate to develop the SDGIP as an institutional programme open to any UNIGE student deeply committed to sustainability and SDG implementation."
+        },
+        {
+          "term": "Flexibility & versatility",
+          "text": "Internships can be carried out full-time, part-time, and even at varying working rates throughout their duration — anywhere from 3 months up to 1 year. **Team internships** are a unique feature of the programme: up to 4 students working together on an SDG-related issue or project. Positive pilot experiences with remote settings, further tested during the Covid crisis, emboldened several partners to pursue fully online or hybrid internships — a more sustainable and equitable approach, both financially and in terms of CO₂ footprint, without sacrificing the quality of the work experience."
+        },
+        {
+          "term": "A gateway to the Solution Space ecosystem",
+          "text": "Host organizations gain access to an incredibly dynamic network of members, associates, partner organizations, academic institutions and existing projects. Very often, new collaborations and partnerships emerge — creating, in turn, new internship opportunities for students and closing a virtuous circle of innovative practical education."
+        }
+      ]
+    },
+    {
+      "type": "cards",
+      "title": "Partner",
+      "accent": "organizations",
+      "columns": "2",
+      "items": [
+        {
+          "title": "UN & International Organizations",
+          "points": [
+            "International Telecommunication Union (ITU)",
+            "UN Conference on Trade and Development (UNCTAD)",
+            "SDG Lab at UNOG",
+            "UN Institute for Training and Research (UNITAR)",
+            "Office of the High Commissioner for Human Rights (OHCHR)",
+            "UN Children's Fund (UNICEF)",
+            "UN Research Institute for Social Development (UNRISD)"
+          ]
+        },
+        {
+          "title": "Other host institutions",
+          "points": [
+            "Geneva International Centre for Humanitarian Demining (GICHD)",
+            "2050Today and member organizations, including the Mission of Mexico, Geneva Call and the World Meteorological Organization (WMO)",
+            "And many more…"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "banner",
+      "title": "Host an intern,",
+      "accent": "or find an internship.",
+      "text": "Organizations interested in hosting students, and University of Geneva students looking for an SDG internship, can get in touch with the Solution Space.",
+      "buttons": [
+        {
+          "label": "Get in touch",
+          "url": "/contact/"
+        },
+        {
+          "label": "Back to Education",
+          "url": "/education/"
+        }
+      ]
+    }
+  ]
+}
