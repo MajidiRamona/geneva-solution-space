@@ -21,7 +21,7 @@ import unicodedata
 from datetime import date, datetime
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-ASSET_VERSION = "20261120a"  # bump when styles.css or script.js change, so browsers fetch the new file
+ASSET_VERSION = "20261203a"  # bump when styles.css or script.js change, so browsers fetch the new file
 
 
 # ----------------------------------------------------------------------------
@@ -810,6 +810,46 @@ def page_education():
   </section>
 '''
     return shell("Education", d["meta_description"], body, active="education")
+
+
+def page_internship():
+    d = load("content/pages/internship-programme.json")
+    ab, pa = d["about"], d["partners"]
+    facts = "\n".join(f'    <div class="stat"><span class="stat-n">{text(f["value"])}</span><span class="stat-l">{inline(f["label"])}</span></div>' for f in d["facts"])
+    groups = "\n".join(f'''      <article class="card static">
+        <h3>{text(g["title"])}</h3>
+        <ul class="org-list">
+{chr(10).join(f"          <li>{inline(x)}</li>" for x in g["items"])}
+        </ul>
+      </article>''' for g in pa["groups"])
+    body = page_hero(d["hero"]) + f'''
+  <section class="container space-stats">
+  <div class="stats three">
+{facts}
+  </div>
+  </section>
+
+  <section class="section container">
+    <div class="pillars-head">
+      {heading("h2", ab["title"], ab["accent"])}
+    </div>
+    <dl class="def-grid">
+{def_grid(ab["items"])}
+    </dl>
+  </section>
+
+  <section class="section container">
+    <div class="pillars-head">
+      {heading("h2", pa["title"], pa["accent"])}
+    </div>
+    <div class="two-cards">
+{groups}
+    </div>
+  </section>
+
+{band(d["band"])}
+'''
+    return shell("SDG Internship Programme", d["meta_description"], body, active="education")
 
 
 def page_partners():
@@ -1632,6 +1672,7 @@ if __name__ == "__main__":
     write("the-space/index.html", page_the_space())
     write("join-us/index.html", page_join_us())
     write("education/index.html", page_education())
+    write("education/internship-programme/index.html", page_internship())
     write("contact/index.html", page_contact())
     write("reservations/index.html", page_reservations())
     write("find-us/index.html", page_find_us())

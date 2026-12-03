@@ -972,6 +972,13 @@ h3.sub { font-size: 14px; letter-spacing: 0.14em; text-transform: uppercase; fon
 }
 .space-stats { padding-top: clamp(40px, 5vw, 64px); }
 .space-stats .stats { padding-bottom: 0; }
+.stats.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 560px) {
+  .stats.three { grid-template-columns: 1fr; }
+}
+.org-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 15px; line-height: 1.55; }
+.org-list li { position: relative; padding-left: 18px; }
+.org-list li::before { content: ""; position: absolute; left: 0; top: 0.6em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
 .space-extras { margin-top: 24px; }
 
 /* Small phones (iPhone mini/SE, most Androids): the 340px wheel no longer fits between the 20px margins. */

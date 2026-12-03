@@ -435,6 +435,46 @@ collections:
               - { label: Heading (italic part), name: accent, widget: string }
               - { label: Paragraphs, name: paragraphs, widget: list, field: { label: Paragraph, name: paragraph, widget: markdown, buttons: [bold, italic, link], editor_components: [], modes: [rich_text], minimal: true } }
 
+      - name: internship-programme
+        label: Internship Programme
+        file: content/pages/internship-programme.json
+        fields:
+          - { label: Search description, name: meta_description, widget: text }
+          - *hero
+          - label: Key figures
+            name: facts
+            widget: list
+            fields:
+              - { label: Figure, name: value, widget: string }
+              - { label: Label, name: label, widget: string }
+          - label: How the programme works
+            name: about
+            widget: object
+            fields:
+              - { label: Heading, name: title, widget: string }
+              - { label: Heading (italic part), name: accent, widget: string }
+              - *items
+          - label: Partner organizations
+            name: partners
+            widget: object
+            fields:
+              - { label: Heading, name: title, widget: string }
+              - { label: Heading (italic part), name: accent, widget: string }
+              - label: Groups
+                name: groups
+                widget: list
+                fields:
+                  - { label: Title, name: title, widget: string }
+                  - { label: Organizations, name: items, widget: list, field: { label: Organization, name: item, widget: string } }
+          - label: Contact banner
+            name: band
+            widget: object
+            fields:
+              - { label: Heading, name: title, widget: string }
+              - { label: Heading (italic part), name: accent, widget: string }
+              - { label: Paragraph, name: text, widget: markdown, buttons: [bold, italic, link], editor_components: [], modes: [rich_text], minimal: true }
+              - *buttons
+
       - name: partners-page
         label: Partners page
         file: content/pages/partners.json
