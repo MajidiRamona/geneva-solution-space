@@ -703,6 +703,13 @@ collections:
               - { label: Paragraph, name: text, widget: markdown, buttons: [bold, italic, link], editor_components: [], modes: [rich_text], minimal: true }
               - *buttons
 
+      - name: blog-page
+        label: Blog page
+        file: content/pages/blog.json
+        fields:
+          - { label: Search description, name: meta_description, widget: text }
+          - *hero
+
       - name: code-of-conduct
         label: Code of Conduct
         file: content/pages/code-of-conduct.json

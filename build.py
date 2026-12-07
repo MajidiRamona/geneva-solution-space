@@ -1642,7 +1642,8 @@ def build_blog():
     cats = sorted({category(x) for x in ordered}, key=lambda c: (c != "News", c))
     filters = ('<div class="blog-filter" role="group" aria-label="Show posts by type"><button type="button" class="is-on" aria-pressed="true" data-cat="">All</button>' +
                "".join(f'<button type="button" aria-pressed="false" data-cat="{attr(c)}">{text(c)}</button>' for c in cats) + "</div>") if len(cats) > 1 else ""
-    body = page_hero({"eyebrow": "Blog", "title": "News & writing", "accent": "from the space."}) + f'''
+    page = load("content/pages/blog.json")
+    body = page_hero(page["hero"]) + f'''
   <section class="container blog-feature">
 {card(lead, lead=True) if lead else ""}
   </section>
@@ -1650,7 +1651,7 @@ def build_blog():
 {years}
   <p class="container blog-empty" hidden>No posts of this type yet.</p>
 '''
-    write("blog/index.html", shell("Blog", "News and writing from the Geneva Solution Space.", body, active="blog",
+    write("blog/index.html", shell("Blog", page["meta_description"], body, active="blog",
                                    extra_script=f'<script src="/assets/js/blog.js?v={ASSET_VERSION}"></script>\n' if filters else ""))
 
     for e in ordered:
