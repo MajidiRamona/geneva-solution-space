@@ -40,13 +40,12 @@ collections:
     format: json
     create: true
     slug: "{{slug}}"
-    summary: "{{title}}{{draft | ternary('  ·  DRAFT', '')}}{{pinned | ternary('  ·  PINNED', '')}}  ·  {{date | date('D MMM YYYY')}}"
+    summary: "{{title}}{{draft | ternary('  ·  DRAFT', '')}}  ·  {{date | date('D MMM YYYY')}}"
     thumbnail: thumb
     preview_path: "blog/{{slug}}/"
     sortable_fields: [date, title]
     view_filters:
       - { label: Drafts, field: draft, pattern: true }
-      - { label: Pinned to homepage, field: pinned, pattern: true }
       - { label: News, field: category, pattern: News }
       - { label: Events, field: category, pattern: Event }
       - { label: Stories, field: category, pattern: Story }
@@ -57,9 +56,8 @@ collections:
       - { label: Category, field: category }
     fields:
       - { label: Title, name: title, widget: string }
-      - { label: Date, name: date, widget: datetime, format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false, picker_utc: true }
+      - { label: Date, name: date, widget: datetime, format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false, picker_utc: true, default: "{{now}}", hint: "Newest posts are shown first. Set today’s date for a new post." }
       - { label: Category, name: category, widget: select, options: [News, Event, Story, Announcement, Opportunity], default: News, required: false, hint: "Shown above the title and on the cards; readers can filter the blog by it." }
-      - { label: Pin to the top of the homepage news, name: pinned, widget: boolean, default: false, required: false, hint: "Pinned posts appear first in “Latest from the space” and as the featured post on the blog page." }
       - { label: Excerpt, name: excerpt, widget: text, required: false, hint: "One or two sentences shown under the title, on the blog page and on the homepage. Leave empty to use the first sentences of the post." }
       - { label: Cover image, name: thumb, widget: image, required: false, hint: "Shown in full at the top of the post, and as the picture on the blog page and homepage. Landscape images work best." }
       - { label: Show the cover image at the top of the post, name: show_cover, widget: boolean, default: true, required: false, hint: "Turn off if the cover is only meant for the blog page and homepage cards." }

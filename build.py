@@ -354,12 +354,8 @@ def category(e):
     return (e.get("category") or "News").strip() or "News"
 
 
-def pinned_first(rows):
-    """Pinned posts lead (newest pinned first); the rest stay newest-first."""
-    return [x for x in rows if x.get("pinned")] + [x for x in rows if not x.get("pinned")]
-
-
 def posts():
+    """Published posts, newest first (homepage news and the blog page both use this order)."""
     rows = [dict(p, slug=slug) for slug, p in load_dir("content/posts") if not p.get("draft")]
     rows.sort(key=lambda p: (p.get("date") or "0000", -(p.get("sort") or 0)), reverse=True)
     return rows
@@ -423,7 +419,7 @@ def page_home():
     upcoming, _ = events()
     nw = d.get("news") or {"eyebrow": "News", "title": "Latest from", "accent": "the space", "lede": "", "all_label": "All news →"}
     ncards = []
-    for i, e in enumerate(pinned_first(posts())[:3]):
+    for i, e in enumerate(posts()[:3]):
         ncards.append(f'''      <a class="news-card{" is-lead" if i == 0 else ""}" href="/blog/{e["slug"]}/">
         {card_thumb(e)}
         <div class="news-body">
@@ -1627,7 +1623,7 @@ def build_blog():
         </div>
       </a>'''
 
-    lead = pinned_first(ordered)[0] if ordered else None
+    lead = ordered[0] if ordered else None
     groups, rest = {}, [x for x in ordered if x is not lead]
     for x in rest:
         groups.setdefault((x.get("date") or "")[:4] or "Earlier", []).append(x)
